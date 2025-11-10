@@ -1,0 +1,157 @@
+[
+    {
+        "label": "smtplib",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "smtplib",
+        "description": "smtplib",
+        "detail": "smtplib",
+        "documentation": {}
+    },
+    {
+        "label": "MIMEText",
+        "importPath": "email.mime.text",
+        "description": "email.mime.text",
+        "isExtraImport": true,
+        "detail": "email.mime.text",
+        "documentation": {}
+    },
+    {
+        "label": "MIMEMultipart",
+        "importPath": "email.mime.multipart",
+        "description": "email.mime.multipart",
+        "isExtraImport": true,
+        "detail": "email.mime.multipart",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "shutil",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "shutil",
+        "description": "shutil",
+        "detail": "shutil",
+        "documentation": {}
+    },
+    {
+        "label": "organize_files",
+        "importPath": "file_organizer",
+        "description": "file_organizer",
+        "isExtraImport": true,
+        "detail": "file_organizer",
+        "documentation": {}
+    },
+    {
+        "label": "scrape_quotes",
+        "importPath": "web_scraper",
+        "description": "web_scraper",
+        "isExtraImport": true,
+        "detail": "web_scraper",
+        "documentation": {}
+    },
+    {
+        "label": "send_email",
+        "importPath": "email_automation",
+        "description": "email_automation",
+        "isExtraImport": true,
+        "detail": "email_automation",
+        "documentation": {}
+    },
+    {
+        "label": "monitor_system",
+        "importPath": "system_monitor",
+        "description": "system_monitor",
+        "isExtraImport": true,
+        "detail": "system_monitor",
+        "documentation": {}
+    },
+    {
+        "label": "psutil",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "psutil",
+        "description": "psutil",
+        "detail": "psutil",
+        "documentation": {}
+    },
+    {
+        "label": "time",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "time",
+        "description": "time",
+        "detail": "time",
+        "documentation": {}
+    },
+    {
+        "label": "requests",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "requests",
+        "description": "requests",
+        "detail": "requests",
+        "documentation": {}
+    },
+    {
+        "label": "BeautifulSoup",
+        "importPath": "bs4",
+        "description": "bs4",
+        "isExtraImport": true,
+        "detail": "bs4",
+        "documentation": {}
+    },
+    {
+        "label": "send_email",
+        "kind": 2,
+        "importPath": "email_automation",
+        "description": "email_automation",
+        "peekOfCode": "def send_email():\n    sender = \"youremail@gmail.com\"\n    password = \"yourpassword\"  # Use app password for Gmail\n    receiver = input(\"Enter receiver email: \")\n    message = MIMEMultipart(\"alternative\")\n    message[\"Subject\"] = \"Automation Report\"\n    message[\"From\"] = sender\n    message[\"To\"] = receiver\n    text = \"Hi, this is an automated email from your Python Automation Suite!\"\n    message.attach(MIMEText(text, \"plain\"))",
+        "detail": "email_automation",
+        "documentation": {}
+    },
+    {
+        "label": "organize_files",
+        "kind": 2,
+        "importPath": "file_organizer",
+        "description": "file_organizer",
+        "peekOfCode": "def organize_files(folder_path):\n    for file in os.listdir(folder_path):\n        name, ext = os.path.splitext(file)\n        ext = ext[1:]\n        if ext == '':\n            continue\n        folder = os.path.join(folder_path, ext)\n        if not os.path.exists(folder):\n            os.makedirs(folder)\n        shutil.move(os.path.join(folder_path, file), os.path.join(folder, file))",
+        "detail": "file_organizer",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def main():\n    print(\"\"\"\n    ===========================\n    🧠 Automation Suite Menu\n    ===========================\n    1. File Organizer\n    2. Web Scraper\n    3. Email Automation\n    4. System Monitor\n    5. Exit",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "monitor_system",
+        "kind": 2,
+        "importPath": "system_monitor",
+        "description": "system_monitor",
+        "peekOfCode": "def monitor_system():\n    print(\"System Monitoring Started...\\n\")\n    while True:\n        cpu = psutil.cpu_percent(2)\n        memory = psutil.virtual_memory().percent\n        print(f\"CPU Usage: {cpu}% | Memory Usage: {memory}%\")\n        if cpu > 80 or memory > 80:\n            print(\"⚠ High resource usage detected!\")\n        time.sleep(5)\nif __name__ == \"__main__\":",
+        "detail": "system_monitor",
+        "documentation": {}
+    },
+    {
+        "label": "scrape_quotes",
+        "kind": 2,
+        "importPath": "web_scraper",
+        "description": "web_scraper",
+        "peekOfCode": "def scrape_quotes():\n    url = \"https://quotes.toscrape.com/\"\n    response = requests.get(url)\n    soup = BeautifulSoup(response.text, \"html.parser\")\n    quotes = soup.find_all(\"span\", class_=\"text\")\n    authors = soup.find_all(\"small\", class_=\"author\")\n    for i in range(len(quotes)):\n        print(f\"{i+1}. {quotes[i].text} - {authors[i].text}\")\nif __name__ == \"__main__\":\n    scrape_quotes()",
+        "detail": "web_scraper",
+        "documentation": {}
+    }
+]
